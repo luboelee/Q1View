@@ -66,7 +66,7 @@ int image_parse_w_h(const char *str, int *w, int *h)
 
 	for (i = 1; i < len - 1; i++)
 	{
-		if ((str[i] == 'x') && (isdigit(str[i - 1]) && isdigit(str[i + 1])))
+		if ((str[i] == 'x' || str[i] == '_') && (isdigit(str[i - 1]) && isdigit(str[i + 1])))
 		{
 			int j, pos = 0;
 

@@ -1,10 +1,11 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Visual C++ generated include file.
-// Used by Viewer.rc
+// Microsoft Visual C++에서 생성한 포함 파일입니다.
+// Viewer.rc에서 사용되고 있습니다.
 //
 #define IDD_ABOUTBOX                    100
 #define IDD_CUSTOM_SIZE                 101
 #define IDR_MAINFRAME                   128
+#define IDR_MAINFRAME1                  129
 #define IDB_PROGRESS                    138
 #define IDD_CUSTOM_FPS                  139
 #define IDC_EDIT_CUSTOM_WIDTH           1000
