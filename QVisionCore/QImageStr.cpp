@@ -58,21 +58,42 @@ bool image_parse_w_h(const char *str, int& width, int& height)
 	std::string filename = str;
 	std::string::const_iterator searchStart(filename.cbegin());
 
-	while (std::regex_search(searchStart, filename.cend(), match, res_regex)) {
-		try {
-			int w = std::stoi(match[1].str());
-			int h = std::stoi(match[2].str());
+	const int32_t kMaxLength = 11520;
+	const int32_t kMinLength = 16;
 
-			if (w <= 11520 && h <= 11520) {
-				width = w;
-				height = h;
-				return true;
+	while (std::regex_search(searchStart, filename.cend(), match, res_regex)) {
+		bool has_adjacent_letter = false;
+
+		if (match[1].first != filename.cbegin()) {
+			unsigned char prev_c = *(match[1].first - 1);
+			if (std::isalpha(prev_c)) {
+				has_adjacent_letter = true;
 			}
-			searchStart = match[1].second;
 		}
-		catch (const std::exception& e) {
-			searchStart = match[1].second;
+
+		if (match[2].second != filename.cend()) {
+			unsigned char next_c = *match[2].second;
+			if (std::isalpha(next_c)) {
+				has_adjacent_letter = true;
+			}
 		}
+
+		if (!has_adjacent_letter) {
+			try {
+				int w = std::stoi(match[1].str());
+				int h = std::stoi(match[2].str());
+
+				if (w <= kMaxLength && w >= kMinLength && h <= kMaxLength && h >= kMinLength) {
+					width = w;
+					height = h;
+					return true;
+				}
+			}
+			catch (const std::exception& e) {
+			}
+		}
+
+		searchStart = match[1].second;
 	}
 
 	return false;

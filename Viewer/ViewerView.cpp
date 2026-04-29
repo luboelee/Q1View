@@ -602,7 +602,7 @@ void CViewerView::DrawHelpMenu(CDC *pDC)
 	pDC->SelectObject(&manualFont);
 	pDC->SetTextColor(RGB(0x00, 0x00, 0x00));
 	CString manual(
-		"Viewer ver.20260427 \n"
+		"Viewer ver.20260429 \n"
 		"       Copyright (C) 2018 by Kyuwon Kim.\n"
 		"       Modified   in 2026 by KyungIl Lee.\n"
 		"\n"
