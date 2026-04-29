@@ -13,7 +13,7 @@ public:
 		int srcW, int srcH, int dstW, int dstH);
 	virtual int GetFrameNum();
 	virtual void Release();
-	virtual bool GetResolution(CString &pathName, int* w, int* h);
+	virtual bool GetResolution(CString &pathName, int& w, int& h);
 	virtual const struct qcsc_info* GetColorSpace(const CString &pathName,
 		const struct qcsc_info* sortedCscInfo, bool doReisze);
 	virtual bool IsAvailable();

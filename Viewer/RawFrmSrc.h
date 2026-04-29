@@ -41,14 +41,14 @@ public:
 
 	virtual inline void ConfigureDoc(CViewerDoc *pDoc)
 	{
-		int ret;
+		bool ret;
 		CString fileName = mFilePath.Mid(mFilePath.ReverseFind('\\') + 1);
 		fileName.MakeLower();
 		char szFileName[MAX_PATH + 1];
 		strncpy_s(szFileName, CT2A(fileName), MAX_PATH);
 
-		ret = q1::image_parse_w_h(szFileName, &pDoc->mW, &pDoc->mH);
-		if (ret) {
+		ret = q1::image_parse_w_h(szFileName, pDoc->mW, pDoc->mH);
+		if (!ret) {
 			LOGWRN("width or height is not found");
 		}
 

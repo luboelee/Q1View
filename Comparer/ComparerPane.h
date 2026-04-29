@@ -107,7 +107,7 @@ struct SQPane
 		frmSrc = NULL;
 	}
 
-	inline bool GetResolution(CString &pathName, int* w, int* h) {
+	inline bool GetResolution(CString &pathName, int& w, int& h) {
 		for (auto it = std::begin(frmSrcs); it != std::end(frmSrcs); it++) {
 			bool ok = (*it)->GetResolution(pathName, w, h);
 			if (ok) {

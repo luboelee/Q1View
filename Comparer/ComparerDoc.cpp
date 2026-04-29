@@ -317,7 +317,7 @@ void CComparerDoc::RefleshPaneImages(ComparerPane *pane, bool settingChanged)
 void CComparerDoc::ProcessDocument(ComparerPane *pane)
 {
 	int srcW = 0, srcH = 0;
-	bool success = pane->GetResolution(pane->pathName , &srcW, &srcH);
+	bool success = pane->GetResolution(pane->pathName , srcW, srcH);
 	if (!success) {
 		LOGWRN("FrmSrc failed to get resolution info");
 		return;
@@ -430,7 +430,7 @@ BOOL CComparerDoc::OpenMultiFiles(const std::vector<CString> &filenames) {
 		pane->pathName = filenames[i];
 		AfxGetApp()->AddToRecentFileList(filenames[i]);
 		int srcW = 0, srcH = 0;
-		bool success = pane->GetResolution(pane->pathName, &srcW, &srcH);
+		bool success = pane->GetResolution(pane->pathName, srcW, srcH);
 		if (!success) {
 			LOGWRN("FrmSrc failed to get resolution info for file idx %d", i);
 			return FALSE;

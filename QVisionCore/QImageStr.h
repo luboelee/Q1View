@@ -6,7 +6,7 @@ namespace q1 {
 
 int image_parse_num(const char* str, int* num);
 
-int image_parse_w_h(const char* str, int* w, int* h);
+bool image_parse_w_h(const char* str, int& width, int& height);
 int image_parse_arg(char* str, int* num, const char* key);
 int image_parse_arg(char* str, double* num, const char* key);
 

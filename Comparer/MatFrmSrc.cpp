@@ -35,15 +35,15 @@ void MatFrmSrc::Release()
 		mOcvMat.release();
 }
 
-bool MatFrmSrc::GetResolution(CString &pathName, int* w, int* h)
+bool MatFrmSrc::GetResolution(CString &pathName, int& w, int& h)
 {
 	String str = CT2A(pathName.GetString());
 	Mat ocvMat = imread(str);
 	if (ocvMat.data == NULL)
 		return false;
 
-	*w = ocvMat.cols;
-	*h = ocvMat.rows;
+	w = ocvMat.cols;
+	h = ocvMat.rows;
 	ocvMat.release();
 
 	return true;

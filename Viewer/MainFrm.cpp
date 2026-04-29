@@ -365,8 +365,8 @@ void CMainFrame::OnResolutionChange(UINT nID)
 	subMenu->GetMenuString(nID, str, MF_BYCOMMAND);
 
 	int w = 0, h = 0;
-	int error = q1::image_parse_w_h(CT2A(str), &w, &h);
-	if (error) {
+	bool ret = q1::image_parse_w_h(CT2A(str), w, h);
+	if (!ret) {
 		w = pDoc->mW;
 		h = pDoc->mH;
 

@@ -47,15 +47,15 @@ void VidCapFrmSrc::Release()
 	mSrcH = -1;
 }
 
-bool VidCapFrmSrc::GetResolution(CString& pathName, int* w, int* h)
+bool VidCapFrmSrc::GetResolution(CString& pathName, int& w, int& h)
 {
 	String str = CT2A(pathName.GetString());
 	VideoCapture vidCap;
 	if (!vidCap.open(str) || !vidCap.isOpened())
 		return false;
 
-	*w = static_cast<int>(vidCap.get(cv::CAP_PROP_FRAME_WIDTH));
-	*h = static_cast<int>(vidCap.get(cv::CAP_PROP_FRAME_HEIGHT));
+	w = static_cast<int>(vidCap.get(cv::CAP_PROP_FRAME_WIDTH));
+	h = static_cast<int>(vidCap.get(cv::CAP_PROP_FRAME_HEIGHT));
 	vidCap.release();
 
 	return true;

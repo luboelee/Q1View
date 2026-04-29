@@ -11,7 +11,7 @@ public:
 		int srcW, int srcH, int dstW, int dstH) = 0;
 	virtual int GetFrameNum() = 0;
 	virtual void Release() = 0;
-	virtual bool GetResolution(CString &pathName, int* w, int* h) = 0;
+	virtual bool GetResolution(CString &pathName, int& w, int& h) = 0;
 	virtual const struct qcsc_info* GetColorSpace(const CString &pathName,
 		const struct qcsc_info* sortedCscInfo, bool doReisze) = 0;
 	virtual bool IsAvailable() = 0;

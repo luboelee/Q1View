@@ -2,6 +2,7 @@
 #include <errno.h>
 #include <string.h>
 #include <ctype.h>
+#include <regex>
 
 #include "QCommon.h"
 #include "QDebug.h"
@@ -49,52 +50,32 @@ failed_strtol:
 	return ret;
 }
 
-/*
- * @w: stride
- * @h: height
- *
- * if found, return 0
- * else return 1
- */
-int image_parse_w_h(const char *str, int *w, int *h)
+bool image_parse_w_h(const char *str, int& width, int& height)
 {
-	unsigned int i;
-	size_t len;
-	int err;
+	std::regex res_regex(R"((\d+)(?:_?[xX]_?|_)(\d+))");
+	std::smatch match;
 
-	len = strlen(str);
+	std::string filename = str;
+	std::string::const_iterator searchStart(filename.cbegin());
 
-	for (i = 1; i < len - 1; i++)
-	{
-		if ((str[i] == 'x' || str[i] == '_') && (isdigit(str[i - 1]) && isdigit(str[i + 1])))
-		{
-			int j, pos = 0;
+	while (std::regex_search(searchStart, filename.cend(), match, res_regex)) {
+		try {
+			int w = std::stoi(match[1].str());
+			int h = std::stoi(match[2].str());
 
-			/* parse h */
-			for (j = i - 2; j > 0; j--)
-			{
-				if (!isdigit(str[j]))
-				{
-					pos = j + 1;
-					break;
-				}
+			if (w <= 11520 && h <= 11520) {
+				width = w;
+				height = h;
+				return true;
 			}
-
-			err = image_parse_num(str + pos, w);
-			if (err < 0)
-				goto failed_parse;
-
-			err = image_parse_num(str + i + 1, h);
-			if (err < 0)
-				goto failed_parse;
-
-			return 0;
+			searchStart = match[1].second;
+		}
+		catch (const std::exception& e) {
+			searchStart = match[1].second;
 		}
 	}
 
-failed_parse:
-
-	return 1;
+	return false;
 }
 
 int image_parse_arg(char *str, int *num, const char *key)
@@ -230,8 +211,8 @@ int image_resolution_idx(int w_ref, int h_ref)
 	{
 		int w = 0, h = 0;
 
-		int error = image_parse_w_h(resolution_info_table[i], &w, &h);
-		if (!error && w_ref == w && h_ref == h)
+		bool ret = image_parse_w_h(resolution_info_table[i], w, h);
+		if (ret && w_ref == w && h_ref == h)
 			return i;
 	}
 

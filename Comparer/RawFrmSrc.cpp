@@ -76,14 +76,14 @@ static CString parseLowerFileName(const CString& pathName)
 	return fileName;
 }
 
-bool RawFrmSrc::GetResolution(CString &pathName, int* w, int* h)
+bool RawFrmSrc::GetResolution(CString &pathName, int& w, int& h)
 {
 	char szFileName[MAX_PATH + 1];
 	CString fileName = parseLowerFileName(pathName);
 	strncpy_s(szFileName, CT2A(fileName), MAX_PATH);
 
-	int error = q1::image_parse_w_h(szFileName, w, h);
-	if (error) {
+	bool ret = q1::image_parse_w_h(szFileName, w, h);
+	if (!ret) {
 		LOGWRN("width and height is not found");
 		return false;
 	}
